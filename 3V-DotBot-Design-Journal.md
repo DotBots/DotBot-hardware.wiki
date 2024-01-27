@@ -21,3 +21,4 @@ We will repurpose the 3.8v step up for this purpose.
 - :white_check_mark: VIL / VIH for the Shutdown pin: 70mV / 800mV
 - :white_check_mark: Min Input voltage: 0.8V 
 - :white_check_mark: Min Start-up Voltage: 0.8v 
+- ✅ Max Ouput Current: 150mA
