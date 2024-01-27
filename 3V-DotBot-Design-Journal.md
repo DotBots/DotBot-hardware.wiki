@@ -1,0 +1,1 @@
+Here we document the calculations and progress of the redesign of the DotBot to work with 3v motors.
