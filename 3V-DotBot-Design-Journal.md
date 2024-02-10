@@ -30,22 +30,34 @@ We will repurpose the 3.8v step up for this purpose.
 
 ### Compatibility
 - Dual Full H-Bridge
-- Pin compatible with the previous Motor Driver DRV8833.
+- ~Pin compatible with the previous Motor Driver DRV8833.~
+    - We will use the QFN-1 package
 - Also has current sense and current regulation.
-- nSLEEP is LOW/SLEEP polarity
-    - Can be connected to general ENABLE pin of the DotBot.
-- V supply from 1.65 to 11v
+- SLEEP is activated by setting all inputs to LOW.
+    - No need for an extra pin.
 - VIH/VIL compatible with 1.8v logic.  
-- Usable, and communicable, throughout the entire voltae range.
+- Usable, and communicable, throughout the entire voltage range. (1.8v to 3.3v)
 - Roughly same price as DRV8833
     - QFN 2.26$/u  (0.78$ @ 5ku).
     - TSSOP 1.33$/u (0.84$ @ 3ku) 
 
-### TO-DO
-- Check how this is different from DRV8411, I see no difference.
-- Connect nSLEEP to general ENABLE pin. Because now the Motor driver is directly connected to the battery.
-- Current regulation is a mix of VREF and RIROPI, check how to calculate it for 500mA per channel (x2.5 to current limit).
-- Current sense must also be a weird calculation of VREF and RIROPI.
-- Check to see if VREF can be == VM, or if it needs to be connected to a stable 3.3v line.
-- Change footprint to the QFN? It's cheaper than the TSSOP at volume.
+
+### Calculations
+VREF has to be less than VM. VREF is the highest voltage that will appear at the AIPROPI and BIPROPI pins. SO the lower, the nRF ADC can't handle more than VDD at the Analog pins.
+Then we decide:
+- VREF = 0.6v
+- Max Current per motor = 500mA
+Ripropi can then be calculated from equation (3) in the Datasheet.
+
+VREF must be stable, so we derive it from a voltage divider at the LDO 3.3v line.
+
+Closest achievable values with standard value resistor:
+VREF_R1 = 1M
+VREF_R2 = 220k
+VREF = 0.595v
+
+R_IPROPI = 6.1k
+Max Current per motor = 487mA
+
+
     
