@@ -52,12 +52,12 @@ Ripropi can then be calculated from equation (3) in the Datasheet.
 VREF must be stable, so we derive it from a voltage divider at the LDO 3.3v line.
 
 Closest achievable values with standard value resistor:
-VREF_R1 = 1M
-VREF_R2 = 220k
-VREF = 0.595v
+- VREF_R1 = 1M
+- VREF_R2 = 220k
+- VREF = 0.595v
 
-R_IPROPI = 6.1k
-Max Current per motor = 487mA
+- R_IPROPI = 6.1k
+- Max Current per motor = 487mA
 
 
     
